@@ -2,468 +2,336 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>徐晓辉 · 工作任务进度</title>
-<meta name="claude:search" content="个人工作任务进度看板，统计两周内各软件系统发布的版本数量。苹果系统风格界面：左侧边栏或底部标签栏切换概览、版本明细、在研项目三个视图，含每日发布堆叠柱状图、可筛选的版本列表和项目进度条。类似周报、发版记录、更新日志仪表盘。">
+<meta name="claude:search" content="个人工作任务进度看板，统计两周内各软件系统发布的版本数量。页面有指标卡、按系统分色的每日发布柱状图、可按系统和周筛选的版本更新明细，以及在研项目的阶段与进度条。类似周报、发版记录、更新日志仪表盘。">
 <style>
-/* 设计令牌：取自 apple-design-skill 的 assets/apple-style.css（语义名称保持一致） */
 :root {
-  color-scheme: light dark;
-  --bg-grouped: #f2f2f7;
-  --bg-cell: #ffffff;
-  --label: #000000;
-  --label-2: rgba(60, 60, 67, 0.73);
-  --separator: rgba(60, 60, 67, 0.29);
-  --fill-2: rgba(120, 120, 128, 0.12);
-  --segment-track: rgba(118, 118, 128, 0.12);
-  --segment-selected: #ffffff;
-  --accent: #007aff;
-  --accent-fill: #0071ec;
-  --accent-text: #0062ce;
-  --green: #248a3d;
-  --orange: #ff9500;
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.6);
-  --glass-highlight: rgba(255, 255, 255, 0.7);
-  /* 四个系统的分类色：已用 dataviz 校验脚本验证色盲区分度 */
-  --s1: #007aff; --s2: #ff9500; --s3: #00b894; --s4: #af52de;
-  --radius-sm: 10px; --radius-md: 14px; --radius-lg: 22px;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+  --bg: #f6f6f4; --surface: #ffffff; --surface-2: #f1f1ee; --line: #e4e4df;
+  --text: #191919; --text-2: #5f5f5a; --text-3: #8a8a84;
+  --accent: #257de0;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  --good: #008a17; --good-bg: #e6f4e8; --warn-bg: #fff4dc; --warn: #8a5a00;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg-grouped: #000000; --bg-cell: #1c1c1e; --label: #ffffff;
-    --label-2: rgba(235, 235, 245, 0.6); --separator: rgba(84, 84, 88, 0.6);
-    --fill-2: rgba(120, 120, 128, 0.24); --segment-track: rgba(118, 118, 128, 0.24); --segment-selected: #636366;
-    --accent: #0a84ff; --accent-fill: #0974df; --accent-text: #3f9eff; --green: #30d158; --orange: #ff9f0a;
-    --glass-bg: rgba(30, 30, 32, 0.72); --glass-border: rgba(255, 255, 255, 0.12); --glass-highlight: rgba(255, 255, 255, 0.12);
-    --s1: #0a84ff; --s2: #e76f0a; --s3: #00a888; --s4: #bf5af2;
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #121212; --surface: #191919; --surface-2: #222220; --line: #2e2e2b;
+    --text: #efefef; --text-2: #b0b0aa; --text-3: #85857f;
+    --accent: #338ced;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+    --good: #0aac23; --good-bg: #13301a; --warn-bg: #33280f; --warn: #e6b450;
+    --shadow: none;
   }
 }
 :root[data-theme="dark"] {
-  --bg-grouped: #000000; --bg-cell: #1c1c1e; --label: #ffffff;
-  --label-2: rgba(235, 235, 245, 0.6); --separator: rgba(84, 84, 88, 0.6);
-  --fill-2: rgba(120, 120, 128, 0.24); --segment-track: rgba(118, 118, 128, 0.24); --segment-selected: #636366;
-  --accent: #0a84ff; --accent-fill: #0974df; --accent-text: #3f9eff; --green: #30d158; --orange: #ff9f0a;
-  --glass-bg: rgba(30, 30, 32, 0.72); --glass-border: rgba(255, 255, 255, 0.12); --glass-highlight: rgba(255, 255, 255, 0.12);
-  --s1: #0a84ff; --s2: #e76f0a; --s3: #00a888; --s4: #bf5af2;
+  color-scheme: dark;
+  --bg: #121212; --surface: #191919; --surface-2: #222220; --line: #2e2e2b;
+  --text: #efefef; --text-2: #b0b0aa; --text-3: #85857f;
+  --accent: #338ced;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+  --good: #0aac23; --good-bg: #13301a; --warn-bg: #33280f; --warn: #e6b450;
+  --shadow: none;
 }
-
-* { box-sizing: border-box; min-width: 0; }
-html { -webkit-text-size-adjust: 100%; }
+* { box-sizing: border-box; }
 body {
-  margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.45;
-  color: var(--label); background: var(--bg-grouped); -webkit-font-smoothing: antialiased; overflow-x: clip;
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-a { color: var(--accent-text); text-decoration: none; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
-[hidden] { display: none !important; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 32px 24px 64px; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: .5px; }
+.sub { color: var(--text-2); }
+.meta { color: var(--text-3); font-size: 13px; text-align: right; }
+.theme-btn { margin-top: 6px; background: var(--surface); color: var(--text-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; font-size: 12px; }
+h2 { font-size: 18px; margin: 40px 0 14px; display: flex; align-items: baseline; gap: 10px; }
+h2 small { font-size: 13px; font-weight: normal; color: var(--text-3); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
 
-/* 导航层：只有侧边栏和标签栏使用玻璃材质（materials.md › Liquid Glass） */
-.glass {
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
-  border: 0.5px solid var(--glass-border);
-  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 1px 2px rgba(0, 0, 0, 0.06);
-}
-@media (prefers-reduced-transparency: reduce) { .glass { background: var(--bg-cell); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+/* 指标卡 */
+.kpis { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 18px 20px; }
+.kpi .label { color: var(--text-2); font-size: 13px; }
+.kpi .num { font-size: 34px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.kpi .note { color: var(--text-3); font-size: 12px; }
+.kpi.hero .num { font-size: 48px; color: var(--accent); }
 
-.sidebar { display: none; }
-.screen { width: 100%; max-width: 760px; margin: 0 auto; padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 104px); }
-.tabbar {
-  position: fixed; left: 50%; transform: translateX(-50%); z-index: 20;
-  bottom: calc(env(safe-area-inset-bottom) + 8px); width: min(92vw, 380px);
-  display: flex; gap: 4px; padding: 4px; border-radius: 28px;
-}
-.tab {
-  flex: 1; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  border-radius: var(--radius-md); color: var(--label-2); font-size: 0.6875rem; font-weight: 500;
-}
-.tab svg { width: 24px; height: 24px; }
-.tab[aria-current="page"] { color: var(--accent-text); }
+/* 项目汇总 */
+.proj-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.proj { padding: 16px 18px; border-top: 4px solid var(--c); }
+.proj .name { font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.proj .big { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.proj .big span { font-size: 14px; font-weight: normal; color: var(--text-2); margin-left: 4px; }
+.proj .split { display: flex; gap: 14px; color: var(--text-2); font-size: 13px; }
+.proj .range { margin-top: 6px; font-size: 12px; color: var(--text-3); font-family: Consolas, monospace; }
+.dot { width: 10px; height: 10px; border-radius: 3px; background: var(--c); display: inline-block; flex: none; }
 
-@media (min-width: 900px) {
-  .tabbar { display: none; }
-  .split { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
-  .sidebar {
-    display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100vh;
-    padding: 28px 14px 20px; border-width: 0 0.5px 0 0; border-color: var(--separator); border-radius: 0; box-shadow: none;
-  }
-  .screen { max-width: 1080px; padding: 8px 40px 48px; }
-}
-.side-head { padding: 0 10px 18px; }
-.side-head b { display: block; font-size: 1.25rem; letter-spacing: -0.01em; }
-.side-head span, .side-foot { color: var(--label-2); font-size: 0.8125rem; }
-.side-item {
-  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 10px;
-  border-radius: var(--radius-sm); color: var(--label); font-size: 1rem;
-}
-.side-item svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
-.side-item .count { margin-left: auto; color: var(--label-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-.side-item:hover { background: var(--fill-2); }
-.side-item[aria-current="page"] { background: var(--fill-2); color: var(--accent-text); font-weight: 600; }
-.side-foot { margin-top: auto; padding: 0 10px; line-height: 1.5; }
-
-/* 标题区 */
-.page-head { padding: 28px 4px 18px; }
-.large-title { font-size: 2.125rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
-.subhead { color: var(--label-2); font-size: 0.9375rem; margin: 6px 0 0; }
-
-/* 分组内容 */
-.section-header { margin: 28px 16px 8px; font-size: 0.8125rem; color: var(--label-2); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.section-header a { min-height: 24px; }
-.group { background: var(--bg-cell); border-radius: var(--radius-lg); overflow: hidden; }
-.row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 16px; color: var(--label); }
-.row + .row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: 0.5px solid var(--separator); }
-.row.indent + .row.indent::before { left: 44px; }
-.swatch { width: 12px; height: 12px; border-radius: 4px; background: var(--c); flex: none; }
-.secondary { color: var(--label-2); }
-.mono { font-family: var(--font-mono); font-size: 0.8125rem; }
-.num { font-variant-numeric: tabular-nums; }
-.chev { color: var(--label-2); width: 8px; flex: none; }
-
-/* 概览：统计条 */
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.stat { padding: 14px 16px; }
-.stat + .stat { border-left: 0.5px solid var(--separator); }
-.stat b { display: block; font-size: 1.75rem; line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; }
-.stat span { color: var(--label-2); font-size: 0.8125rem; }
-
-/* 概览：每日发布图（页面的标志元素） */
-.chart-box { position: relative; padding: 16px 16px 8px; }
-.chart-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.chart-top h2 { font-size: 1.0625rem; font-weight: 600; margin: 0; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8125rem; color: var(--label-2); }
+/* 图表 */
+.chart-card { padding: 18px 20px 12px; margin-top: 12px; position: relative; }
+.chart-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.chart-head .t { font-weight: 600; }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--text-2); font-size: 13px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend .swatch { width: 10px; height: 10px; border-radius: 3px; }
-#chart { display: block; width: 100%; height: 250px; margin-top: 8px; }
-#chart text { fill: var(--label-2); font-size: 12px; font-family: var(--font); }
-#chart .total { fill: var(--label); font-weight: 600; }
-#chart .grid { stroke: var(--separator); stroke-width: 0.5; }
-#chart .band { fill: var(--fill-2); }
-#chart g.day:focus { outline: none; }
-#chart g.day:focus .hit, #chart g.day:hover .hit { fill: var(--fill-2); }
-.tip {
-  position: absolute; pointer-events: none; z-index: 5; min-width: 180px; padding: 10px 12px;
-  background: var(--bg-cell); border: 0.5px solid var(--separator); border-radius: var(--radius-md);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14); font-size: 0.8125rem;
-}
-.tip b { display: block; margin-bottom: 4px; font-size: 0.875rem; }
-.tip div { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
-.tip div span { display: inline-flex; align-items: center; gap: 6px; color: var(--label-2); }
+svg text { fill: var(--text-3); font-size: 12px; }
+.grid-line { stroke: var(--line); }
+.week-band { fill: var(--surface-2); }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13px; box-shadow: 0 6px 24px rgba(0,0,0,.12); min-width: 170px; display: none; z-index: 5; }
+.tip b { display: block; margin-bottom: 4px; }
+.tip .row { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.tip .row span { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); }
 
-/* 概览：系统行里的占比条 */
-.sys-name { width: 112px; flex: none; }
-.share { flex: 1; height: 6px; border-radius: 3px; background: var(--fill-2); overflow: hidden; }
-.share i { display: block; height: 100%; border-radius: 3px; background: var(--c); }
-.sys-range { width: 150px; text-align: right; flex: none; }
-.sys-count { width: 64px; text-align: right; flex: none; font-weight: 600; }
-.progress { height: 6px; border-radius: 3px; background: var(--fill-2); overflow: hidden; }
-.progress i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
-.dev-row .grow { flex: 1; }
-.dev-row .progress { width: 120px; flex: none; }
-.dev-row .pct { width: 44px; text-align: right; flex: none; }
+/* 版本记录 */
+.filters { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; color: var(--text-2); font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 7px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.seg button.on { background: var(--surface-2); color: var(--text); font-weight: 600; }
+.seg button .n { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.timeline { padding: 6px 0; }
+.day { display: grid; grid-template-columns: 140px 1fr; border-top: 1px solid var(--line); }
+.day:first-child { border-top: 0; }
+.day-label { padding: 14px 18px; color: var(--text-2); font-size: 13px; white-space: nowrap; }
+.day-label b { display: block; color: var(--text); font-size: 15px; }
+.day-list { padding: 8px 18px 8px 0; }
+.ver { display: grid; grid-template-columns: 110px 96px 1fr; gap: 10px; padding: 7px 0; align-items: start; }
+.ver + .ver { border-top: 1px dashed var(--line); }
+.ver .pname { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); }
+.tag { font-family: Consolas, monospace; font-size: 12.5px; background: var(--surface-2); border-radius: 6px; padding: 1px 8px; justify-self: start; }
+.ver .desc { font-weight: 500; }
+.ver ul { margin: 3px 0 0; padding-left: 18px; color: var(--text-2); font-size: 13px; }
+.empty { padding: 30px; text-align: center; color: var(--text-3); }
 
-/* 版本明细：分段控件（segmented-controls.md） */
-.filters { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: space-between; margin: 0 4px 4px; }
-.scroll { overflow-x: auto; max-width: 100%; padding: 8px 0; }
-.segmented { display: inline-flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--segment-track); }
-.segmented button {
-  position: relative; min-height: 32px; min-width: 44px; padding: 0 12px; white-space: nowrap;
-  border: 0; border-radius: 7px; background: none; color: var(--label); font: 500 0.9375rem/1 var(--font); cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.segmented button::before { content: ""; position: absolute; inset: -6px -2px; }
-.segmented button[aria-pressed="true"] { background: var(--segment-selected); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 8px rgba(0, 0, 0, 0.06); }
-.segmented .n { color: var(--label-2); font-variant-numeric: tabular-nums; }
-.segmented button[aria-pressed="true"] .n { color: var(--label); }  /* 深色选中块上次要色只有 2.9:1，改用正文色 */
-.ver { display: grid; grid-template-columns: 128px 92px minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 12px 16px; position: relative; }
-.ver + .ver::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: 0.5px solid var(--separator); }
-.ver .who { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9375rem; color: var(--label-2); }
-.ver .who .swatch { width: 10px; height: 10px; border-radius: 3px; }
-.ver .tag { justify-self: start; padding: 2px 8px; border-radius: 6px; background: var(--fill-2); }
-.ver .desc { font-size: 1rem; }
-.ver ul { margin: 4px 0 0; padding-left: 18px; color: var(--label-2); font-size: 0.875rem; }
-.empty { padding: 32px 16px; text-align: center; color: var(--label-2); }
+/* 在研项目 */
+.dev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.dev { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.dev .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.dev .name { font-weight: 600; font-size: 16px; }
+.dev .parent { font-size: 12px; color: var(--text-3); }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); white-space: nowrap; }
+.dev .summary { color: var(--text-2); font-size: 13px; }
+.bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.prog { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); margin-bottom: 4px; }
+.dev h4 { margin: 4px 0 2px; font-size: 13px; color: var(--text-2); font-weight: 600; }
+.dev ul { margin: 0; padding-left: 0; list-style: none; font-size: 13px; }
+.dev li { padding: 2px 0 2px 20px; position: relative; }
+.dev li.ok::before { content: "✓"; position: absolute; left: 2px; color: var(--good); font-weight: 700; }
+.dev li.todo::before { content: "○"; position: absolute; left: 2px; color: var(--text-3); }
+.dev .stats { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); color: var(--text-3); font-size: 12px; display: flex; gap: 14px; flex-wrap: wrap; }
+footer { margin-top: 40px; color: var(--text-3); font-size: 12px; text-align: center; }
+footer code { background: var(--surface-2); padding: 1px 6px; border-radius: 4px; }
 
-/* 在研项目卡片 */
-.dev-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
-.dev { padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 12px; }
-.dev-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-.dev h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; }
-.dev .parent { font-size: 0.8125rem; color: var(--label-2); }
-.status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; color: var(--label-2); white-space: nowrap; }
-.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
-.dev .summary { margin: 0; font-size: 0.9375rem; color: var(--label-2); }
-.prog-label { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--label-2); margin-bottom: 6px; }
-.dev h4 { margin: 0 0 4px; font-size: 0.8125rem; font-weight: 600; color: var(--label-2); }
-.dev ul { list-style: none; margin: 0; padding: 0; font-size: 0.9375rem; }
-.dev li { display: flex; gap: 8px; padding: 3px 0; }
-.dev li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
-.dev li.ok svg { color: var(--green); }
-.dev li.todo svg { color: var(--label-2); }
-.dev-foot { margin-top: auto; padding-top: 10px; border-top: 0.5px solid var(--separator); font-size: 0.8125rem; color: var(--label-2); display: flex; gap: 16px; flex-wrap: wrap; }
-.foot-note { margin: 32px 16px 0; font-size: 0.8125rem; color: var(--label-2); text-align: center; }
-.foot-note code { font-family: var(--font-mono); background: var(--fill-2); padding: 1px 6px; border-radius: 4px; }
-
-.view { animation: fade 0.25s ease-out; }
-@keyframes fade { from { opacity: 0; transform: translateY(4px); } }
-@media (prefers-reduced-motion: reduce) { .view { animation: none; } }
-
-@media (max-width: 640px) {
-  .large-title { font-size: 1.75rem; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stat:nth-child(3) { border-left: 0; }
-  .stat:nth-child(n+3) { border-top: 0.5px solid var(--separator); }
-  .sys-row { flex-wrap: wrap; }
-  .sys-row .share { order: 5; flex-basis: 100%; }
-  .sys-range { display: none; }
-  .sys-name { flex: 1; width: auto; }
-  .dev-row .progress { width: 72px; }
-  .ver { grid-template-columns: auto minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .kpi.hero { grid-column: span 2; }
+  .proj-grid, .dev-grid { grid-template-columns: 1fr 1fr; }
+  .day { grid-template-columns: 1fr; }
+  .day-label { padding-bottom: 0; }
+  .day-list { padding-left: 18px; }
+  .ver { grid-template-columns: 1fr auto; }
   .ver .body { grid-column: 1 / -1; }
 }
+@media (max-width: 560px) { .proj-grid, .dev-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<div class="split">
-  <nav class="sidebar glass" aria-label="页面导航">
-    <div class="side-head"><b>工作进度</b><span id="owner"></span></div>
-    <div id="sideItems"></div>
-    <div class="side-foot" id="sideFoot"></div>
-  </nav>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title"></h1>
+      <div class="sub" id="range"></div>
+    </div>
+    <div class="meta">
+      <div id="gen"></div>
+      <button class="theme-btn" id="themeBtn">切换深色 / 浅色</button>
+    </div>
+  </header>
 
-  <main class="screen">
-    <section class="view" id="v-overview" aria-labelledby="t-overview">
-      <header class="page-head">
-        <h1 class="large-title" id="t-overview"></h1>
-        <p class="subhead" id="overviewSub"></p>
-      </header>
-      <div class="group stats" id="stats"></div>
+  <section class="kpis" id="kpis"></section>
 
-      <div class="section-header"><span>每日发布</span><span id="peakNote"></span></div>
-      <div class="group chart-box">
-        <div class="chart-top"><h2>按系统分色的发布版本数</h2><div class="legend" id="legend"></div></div>
-        <svg id="chart" role="group" aria-label="每日发布版本数，按系统分色的堆叠柱状图。每一列可用 Tab 键聚焦查看当天明细。"></svg>
-        <div class="tip" id="tip" hidden></div>
-      </div>
+  <h2>已上线系统的版本更新 <small id="projNote"></small></h2>
+  <div class="proj-grid" id="projGrid"></div>
+  <div class="card chart-card">
+    <div class="chart-head">
+      <div class="t">每日发布版本数</div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <svg id="chart" width="100%" height="260" role="img" aria-label="每日发布版本数堆叠柱状图"></svg>
+    <div class="tip" id="tip"></div>
+  </div>
 
-      <div class="section-header"><span>已上线系统</span><a href="#versions">查看版本明细</a></div>
-      <div class="group" id="sysList"></div>
+  <h2>版本更新明细 <small>按日期倒序，每个版本列出改动内容</small></h2>
+  <div class="filters">
+    <div class="seg" id="projFilter"></div>
+    <div class="seg" id="weekFilter"></div>
+  </div>
+  <div class="card timeline" id="timeline"></div>
 
-      <div class="section-header"><span>正在开发</span><a href="#dev">查看全部</a></div>
-      <div class="group" id="devList"></div>
-    </section>
+  <h2>正在开发的项目</h2>
+  <div class="dev-grid" id="devGrid"></div>
 
-    <section class="view" id="v-versions" aria-labelledby="t-versions" hidden>
-      <header class="page-head">
-        <h1 class="large-title" id="t-versions">版本明细</h1>
-        <p class="subhead">按日期倒序排列，每个版本列出改动内容</p>
-      </header>
-      <div class="filters">
-        <div class="scroll"><div class="segmented" id="projFilter" role="group" aria-label="按系统筛选"></div></div>
-        <div class="scroll"><div class="segmented" id="weekFilter" role="group" aria-label="按周筛选"></div></div>
-      </div>
-      <div id="timeline"></div>
-    </section>
-
-    <section class="view" id="v-dev" aria-labelledby="t-dev" hidden>
-      <header class="page-head">
-        <h1 class="large-title" id="t-dev">在研项目</h1>
-        <p class="subhead" id="devSub"></p>
-      </header>
-      <div class="dev-grid" id="devGrid"></div>
-    </section>
-
-    <p class="foot-note">数据来自各项目的 Git 提交记录 · 更新页面：在项目目录运行 <code>python generate.py</code></p>
-  </main>
+  <footer>数据来自各项目的 Git 提交记录。更新页面：在本目录运行 <code>python generate.py</code></footer>
 </div>
 
-<nav class="tabbar glass" id="tabbar" aria-label="页面导航"></nav>
-
 <script>
-{
-const DATA = {"owner": "徐晓辉", "title": "徐晓辉 · 工作任务进度", "generated_at": "2026-12-17 15:39", "since": "2026-12-07", "until": "2026-12-17", "this_monday": "2026-12-14", "last_week_end": "2026-12-13", "projects": [{"key": "image2", "name": "美工生图系统", "commits": 36, "versions": [{"version": "3.0.85", "date": "2026-12-07", "desc": "网关监控新增各线路成功率排行榜", "items": [], "week": "last"}, {"version": "3.0.86", "date": "2026-12-07", "desc": "网关新增线路 11（tk1688 第三个密钥，gpt-image-2.5 模型）", "items": [], "week": "last"}, {"version": "3.0.87", "date": "2026-12-07", "desc": "新增店铺标签页 1-10，一次处理一个的排队机制", "items": [], "week": "last"}, {"version": "3.0.88", "date": "2026-12-09", "desc": "网关新增线路 12（tk1688 第四个密钥，gpt-image-2.6-flare 模型）", "items": [], "week": "last"}, {"version": "3.0.89", "date": "2026-12-09", "desc": "动画功能支持三件套风格参考图和店铺名", "items": [], "week": "last"}, {"version": "3.0.90", "date": "2026-12-09", "desc": "动画页必填店铺名，整理页面布局", "items": [], "week": "last"}, {"version": "3.0.91", "date": "2026-12-09", "desc": "视频店招导出文件夹常驻显示，可更换和打开", "items": [], "week": "last"}, {"version": "3.0.92", "date": "2026-12-12", "desc": "修改图片工作区升级为画布：圈选引导、独立草稿、批量重试", "items": ["将修改图片工作区升级为画布，支持圈选引导、独立草稿和批量重试"], "week": "last"}, {"version": "3.0.93", "date": "2026-12-12", "desc": "修复历史记录「下一页」按钮始终禁用", "items": ["修复历史记录下一页按钮始终禁用的问题"], "week": "last"}, {"version": "3.0.94", "date": "2026-12-14", "desc": "修复店招横幅出现白边，网关同步更新", "items": [], "week": "this"}], "first": "3.0.85", "latest": "3.0.94"}, {"key": "shop", "name": "呈尚店铺系统", "commits": 97, "versions": [{"version": "0.1.158", "date": "2026-12-07", "desc": "周报标记已发送同步标记今日巡店", "items": ["周报标记已发送后同步标记今日巡店"], "week": "last"}, {"version": "0.1.159", "date": "2026-12-07", "desc": "美团连锁账号批量切店后台运行", "items": ["连锁账号批量切店支持后台运行"], "week": "last"}, {"version": "0.1.160", "date": "2026-12-07", "desc": "美团后台切店失败时自动退回前台并放宽等待", "items": ["后台切店打不开门店列表时自动退回前台并放宽等待"], "week": "last"}, {"version": "0.1.161", "date": "2026-12-07", "desc": "周报同步巡店提示不再遮挡操作按钮", "items": ["同步巡店提示改为限宽并显示在文字下方"], "week": "last"}, {"version": "0.1.162", "date": "2026-12-07", "desc": "工作进度今日流程按流程项分类", "items": ["今日流程按流程项分类展示"], "week": "last"}, {"version": "0.1.163", "date": "2026-12-07", "desc": "今日流程分类一键批量执行", "items": ["今日流程分类支持一键批量执行，首个接入店铺分解析"], "week": "last"}, {"version": "0.1.164", "date": "2026-12-08", "desc": "一键批量执行接入数据分析、分类栏、评价解释、活动方案", "items": ["一键批量执行接入店铺数据分析、分类栏优化、评价解释和活动方案"], "week": "last"}, {"version": "0.1.165", "date": "2026-12-08", "desc": "一键批量执行店铺分解析改为后台运行", "items": ["一键批量执行店铺分解析改为后台运行，不再逐店弹出登录网关页"], "week": "last"}, {"version": "0.1.166", "date": "2026-12-08", "desc": "淘宝闪购批量执行改为后台运行", "items": ["淘宝闪购批量执行改为后台运行，平台窗口只在需要人工处理时弹出"], "week": "last"}, {"version": "0.1.167", "date": "2026-12-08", "desc": "今日流程分类新增「手动标记已发送」", "items": ["今日流程分类每个分类新增「手动标记已发送」，勾选流程项后店铺退出清单"], "week": "last"}, {"version": "0.1.168", "date": "2026-12-08", "desc": "今日流程分类的发券和周报改为弹窗内直接执行", "items": ["今日流程分类的精准营销发券和周报改为在弹窗里直接后台执行，不再跳转页面"], "week": "last"}, {"version": "0.1.169", "date": "2026-12-08", "desc": "评价解释批量执行补齐后台能力", "items": ["评价解释批量执行补齐后台能力：淘宝闪购不显示窗口、不动系统光标，美团连续读前三页"], "week": "last"}, {"version": "0.1.170", "date": "2026-12-08", "desc": "评价解释交付内容加入回复明细", "items": ["评价解释批量执行的交付内容加入逐条回复明细"], "week": "last"}, {"version": "0.1.171", "date": "2026-12-09", "desc": "外卖活动方案交付补上方案 PDF 和话术", "items": ["外卖活动方案批量交付补上方案 PDF 保存按钮和客户沟通话术"], "week": "last"}, {"version": "0.1.172", "date": "2026-12-09", "desc": "修复美团分类栏批量执行缺少 acctId", "items": ["分类详情读取和保存请求显式带上 acctId 和 token"], "week": "last"}, {"version": "0.1.173", "date": "2026-12-09", "desc": "分类栏优化被平台拒绝的分类自动改写后重新上线", "items": ["分类栏优化被平台拒绝的分类自动改写后重新上线"], "week": "last"}, {"version": "0.1.174", "date": "2026-12-09", "desc": "外卖活动方案的方案话术改为单独的复制按钮", "items": ["外卖活动方案的方案话术改为单独的复制按钮"], "week": "last"}, {"version": "0.1.175", "date": "2026-12-09", "desc": "今日流程分类接入标题关键词优化和菜品描述撰写的一键批量生成", "items": ["今日流程分类接入标题关键词优化和菜品描述撰写的一键批量生成"], "week": "last"}, {"version": "0.1.176", "date": "2026-12-09", "desc": "标题关键词优化和菜品描述撰写改为先上传商品表格再批量生成", "items": ["标题关键词优化和菜品描述撰写改为每家店先上传商品表格再批量生成"], "week": "last"}, {"version": "0.1.177", "date": "2026-12-09", "desc": "今日流程分类的精准营销发券支持自定义券面额", "items": ["今日流程分类的精准营销发券支持自定义券面额"], "week": "last"}, {"version": "0.1.178", "date": "2026-12-09", "desc": "今日流程分类接入市场调查四套方案的一键批量生成", "items": ["今日流程分类接入市场调查四套方案的一键批量生成"], "week": "last"}, {"version": "0.1.179", "date": "2026-12-09", "desc": "修复市场调查四套方案批量执行美团连锁切店店铺失败", "items": ["连锁账号来源店铺的四件套改从商家主站读取，同店重搜不再误拦"], "week": "last"}, {"version": "0.1.180", "date": "2026-12-09", "desc": "市场调查四套方案复制内容改为四件套话术，新增一键获取城市和品类", "items": ["市场调查四套方案复制内容改为四件套话术，新增一键获取店铺城市和经营品类"], "week": "last"}, {"version": "0.1.181", "date": "2026-12-09", "desc": "市场调查四套方案生成失败自动重试，可手动重新生成缺的方案", "items": ["市场调查四套方案生成失败自动重试，并可手动重新生成缺的方案"], "week": "last"}, {"version": "0.1.182", "date": "2026-12-09", "desc": "今日流程分类执行中可关闭弹窗，批量在后台继续", "items": ["今日流程分类执行中可关闭弹窗，批量在后台继续，重新打开回到执行进度"], "week": "last"}, {"version": "0.1.183", "date": "2026-12-10", "desc": "批量发券名单只取每位运营的今日巡店店铺", "items": ["批量发券名单只取每位运营的今日巡店店铺，移除流程店铺"], "week": "last"}, {"version": "0.1.184", "date": "2026-12-10", "desc": "分类栏优化先生成草稿、审核修改后再一键上线", "items": ["分类栏优化改为先生成草稿、审核修改后再一键上线，数量对不上时逐个分类生成"], "week": "last"}, {"version": "0.1.185", "date": "2026-12-10", "desc": "工作进度第 1 天新增下载全店图，可按平台复制全部店铺 ID", "items": ["第 1 天新增下载全店图流程，可按平台复制全部店铺 ID，老店铺默认已完成", "工作台卡片的运营动作数改为 26 项（新增下载全店图）"], "week": "last"}, {"version": "0.1.186", "date": "2026-12-11", "desc": "数据日报提取新增批量生成发送，流程与周报发送一致", "items": ["数据日报提取新增批量生成发送，流程与周报发送一致"], "week": "last"}, {"version": "0.1.187", "date": "2026-12-11", "desc": "日报批量名单改为先选运营、只取今日巡店店铺", "items": ["日报批量名单改为先选运营、只取该运营的今日巡店店铺"], "week": "last"}, {"version": "0.1.188", "date": "2026-12-12", "desc": "日报批量标记已发送后同步工作进度今日巡店", "items": ["日报批量标记已发送后与周报一样同步工作进度今日巡店"], "week": "last"}, {"version": "0.1.189", "date": "2026-12-14", "desc": "分类栏极限词预检与修改未上线分类后重新上线", "items": ["分类栏极限词预检，部分上线后可修改未上线分类并重新上线"], "week": "this"}, {"version": "0.1.190", "date": "2026-12-14", "desc": "美团评价读取设总时限并返回诊断，评价 AI 等待放宽", "items": ["评价解释与菜单识别改用 tk1688 主模型，失败回退 openlux", "评价读取脚本设总时限并返回诊断，评价 AI 请求放宽到 120 秒"], "week": "this"}, {"version": "0.1.191", "date": "2026-12-14", "desc": "工作进度店铺卡片新增「排除批量发券」", "items": ["一键执行时直接接管执行中的店铺重新执行，不再等 45 分钟超时", "淘宝闪购周报生成前移除推广花费，不展示不分析", "店铺卡片新增「排除批量发券」，标记后不进入批量发券名单"], "week": "this"}, {"version": "0.1.192", "date": "2026-12-14", "desc": "外卖平台「饿了么餐饮」改名「淘宝闪购」", "items": ["外卖平台「饿了么餐饮」改名「淘宝闪购」"], "week": "this"}, {"version": "0.1.193", "date": "2026-12-15", "desc": "标题关键词优化顺带生成菜品描述", "items": ["标题关键词优化顺带生成菜品描述，可下载描述表格和截图"], "week": "this"}, {"version": "0.1.194", "date": "2026-12-15", "desc": "可视化数据月报分析", "items": ["可视化数据周报分析改为自动取 30 天数据的月报，生成图表长图可复制发群"], "week": "this"}, {"version": "0.1.195", "date": "2026-12-15", "desc": "可视化数据月报分析取数放宽", "items": ["可视化数据月报分析取数放宽，缺天或缺指标也生成月报"], "week": "this"}, {"version": "0.1.196", "date": "2026-12-17", "desc": "日报批量自动清空上一轮并剔除无订单店铺", "items": ["日报批量自动清空上一轮结果，有效订单为 0 的店铺直接剔除"], "week": "this"}], "first": "0.1.158", "latest": "0.1.196"}, {"key": "bind", "name": "店铺绑定助手", "commits": 8, "versions": [{"version": "1.1.10", "date": "2026-12-10", "desc": "客户端直连云端专属入口，不再经旧服务器中转", "items": ["客户端直连云端专属入口，不再经旧服务器中转"], "week": "last"}, {"version": "1.1.11", "date": "2026-12-10", "desc": "淘宝闪购登录有效期从 6 天延长到 30 天", "items": ["淘宝闪购登录有效期从 6 天延长到 30 天"], "week": "last"}, {"version": "1.1.12", "date": "2026-12-11", "desc": "界面改版并修复深色主题配色混乱", "items": ["界面改版并修复深色主题配色混乱"], "week": "last"}, {"version": "1.1.13", "date": "2026-12-11", "desc": "界面布局重做（深色导航、标题区、占比统计卡、头像店铺列、悬浮登录卡）", "items": ["界面布局重做（深色导航、标题区、占比统计卡、头像店铺列、悬浮登录卡）"], "week": "last"}, {"version": "1.1.14", "date": "2026-12-11", "desc": "店铺后台改为软件内标签页打开，界面恢复为 v1.1.12", "items": ["店铺后台改为软件内标签页打开，界面恢复为 v1.1.12"], "week": "last"}, {"version": "1.1.15", "date": "2026-12-11", "desc": "启动清理店铺分区缓存修复 C 盘累积数 GB，关闭软件前弹窗确认", "items": ["启动清理店铺分区缓存修复 C 盘累积数 GB，关闭软件前弹窗确认"], "week": "last"}], "first": "1.1.10", "latest": "1.1.15"}, {"key": "collect", "name": "采集图片助手", "commits": 14, "versions": [{"version": "1.0.1", "date": "2026-12-09", "desc": "新版界面重构并发布 1.0.1；Mac 打包与自动更新；引擎提速", "items": ["新版界面重构并发布 1.0.1；Mac 打包与自动更新；引擎提速"], "week": "last"}, {"version": "1.0.2", "date": "2026-12-09", "desc": "启动提速、图片预览、保存本店结果；补齐被 .gitignore 漏掉的源码", "items": ["启动提速、图片预览、保存本店结果；补齐被 .gitignore 漏掉的源码"], "week": "last"}, {"version": "1.0.3", "date": "2026-12-09", "desc": "自动采集美团外卖（从绑定系统云端查店铺，一键采集全部分类）", "items": ["自动采集美团外卖（从绑定系统云端查店铺，一键采集全部分类）"], "week": "last"}, {"version": "1.0.4", "date": "2026-12-09", "desc": "自动采集改为模拟点击分类，降低美团风控", "items": ["自动采集改为模拟点击分类，降低美团风控"], "week": "last"}, {"version": "1.0.5", "date": "2026-12-09", "desc": "多店排队采集、每家店独立文件夹；滑块验证等待、复用本机登录；自动处理保持开启", "items": ["多店排队采集、每家店独立文件夹；滑块验证等待、复用本机登录；自动处理保持开启"], "week": "last"}, {"version": "1.0.6", "date": "2026-12-09", "desc": "自动采集期间「自动处理」显示“采集中，已暂停”", "items": ["自动采集期间「自动处理」显示“采集中，已暂停”"], "week": "last"}, {"version": "1.0.7", "date": "2026-12-09", "desc": "图片预览可切换到采集的店铺，采集日志记录每家店的处理结果", "items": ["图片预览可切换到采集的店铺，采集日志记录每家店的处理结果"], "week": "last"}, {"version": "1.0.8", "date": "2026-12-09", "desc": "图片边下边看、界面去掉技术词、保存时图片每 20 张分一个文件夹", "items": ["图片边下边看、界面去掉技术词、保存时图片每 20 张分一个文件夹"], "week": "last"}, {"version": "1.0.9", "date": "2026-12-10", "desc": "手动采集并入「队列与结果」，首页去掉「当前店铺」板块", "items": ["手动采集并入「队列与结果」，首页去掉「当前店铺」板块"], "week": "last"}, {"version": "1.0.10", "date": "2026-12-10", "desc": "自动采集只给「呈尚助手美团」，侧边栏加「自动化」标签；Windows 打包发布流程固定下来", "items": ["自动采集只给「呈尚助手美团」，侧边栏加「自动化」标签；Windows 打包发布流程固定下来"], "week": "last"}, {"version": "1.0.11", "date": "2026-12-10", "desc": "呈尚助手淘宝闪购支持选店铺自动采集", "items": ["呈尚助手淘宝闪购支持选店铺自动采集"], "week": "last"}, {"version": "1.0.12", "date": "2026-12-10", "desc": "自动采集边读边下图片；已采集店铺按平台分开", "items": ["自动采集边读边下图片；已采集店铺按平台分开"], "week": "last"}, {"version": "1.0.13", "date": "2026-12-10", "desc": "修复淘宝闪购采集窗口打开就是登录页", "items": ["修复淘宝闪购采集窗口打开就是登录页"], "week": "last"}, {"version": "1.0.14", "date": "2026-12-10", "desc": "修复淘宝闪购点第一个分类就误判“被拦截”而停止", "items": ["修复淘宝闪购点第一个分类就误判“被拦截”而停止"], "week": "last"}], "first": "1.0.1", "latest": "1.0.14"}], "dev_projects": [{"name": "企业微信自动化", "stage": "方案设计", "progress": 15, "summary": "开单后自动建企微外部群、拉入运营和销售、生成长期进群二维码并上网页；另含夜间 AI 自动回复群消息。", "done": ["需求梳理与可行性分析（建群环节官方接口受限）", "三条路线对比，选定「网页预填 + RPA 点确定」组合方案", "输出方案文档（Markdown + Word）"], "next": ["开发「建群助手」网页与待建群任务队列", "RPA 自动点确定并回传群 ID", "生成进群二维码并上线查询网页", "夜间 AI 自动回复"], "kind": "dir", "files": 1, "recent_files": 0, "last_update": "2026-11-29"}, {"name": "外卖视频店招生成软件", "parent": "视频制作（shipingzhizuo）", "stage": "阶段 0 命令行 + 阶段 1 内部网页版", "progress": 50, "summary": "输入店铺资料和菜品照，自动生成约 38.5 秒的招牌菜视频店招：实拍成菜、原料产地、食材特写、品牌定版、门头地址卡，带卖点大字、旁白和配乐。", "done": ["命令行全流程：建任务、AI 规划分镜和字幕、报价、一键生成、断点续跑", "内部网页版：填资料传图 → 分镜图确认 → 样片确认 → 成片确认，每步显示费用", "单独重做分镜图 / 视频段 / 配音，改字幕只重新配音合成", "用光华餐厅资料跑通测试任务"], "next": ["确认美团、淘宝闪购视频店招官方尺寸与时长，增加导出档位", "给同事开放网页版使用"], "kind": "dir", "files": 46, "recent_files": 46, "last_update": "2026-12-17"}, {"name": "抖音批量发布", "stage": "第 2 阶段 / 共 6 阶段", "progress": 35, "summary": "抖音多账号批量发布桌面软件：每个账号独立指纹浏览器，扫码登录、Cookie 巡检、批量发布视频和图文。", "done": ["第 1 阶段：项目骨架、账号管理、扫码登录、定时巡检、系统托盘与失效通知", "安装包内置 Node、边车与 Chromium，生成中文安装包", "扫码添加账号并自动读取昵称、抖音号、头像、粉丝数，防止重复绑定", "第 2 阶段：批次文件夹解析与发布前预检（作品识别、账号匹配、防重复、批次模板）"], "next": ["第 3 阶段：视频发布", "第 4 阶段：图文发布", "第 5 阶段：失败记录与重试"], "kind": "git", "commits": 3, "last_update": "2026-12-15", "recent": ["第 2 阶段批次文件夹解析与发布前预检（发布信息解析、作品识别、账号匹配、防重复、批次模板）", "扫码后不再新开验证页抢占前台，改为在扫码页内请求接口确认登录", "扫码添加账号并自动读取抖音昵称、抖音号、头像与粉丝数，防止同一抖音号重复绑定"]}, {"name": "销售专用店铺数据智能分析", "parent": "店铺绑定助手", "stage": "刚启动 · 需求设计", "progress": 5, "summary": "店铺绑定助手新增销售专用功能：自动提取已绑定店铺的经营数据，从多个维度做智能分析，帮助销售快速了解店铺情况、跟进客户。", "done": ["确定功能方向：销售专用、自动提取店铺数据、多维度智能分析"], "next": ["梳理需要提取的数据项和分析维度", "开发店铺数据自动提取", "接入 AI 生成多维度分析报告", "销售端界面与权限"], "kind": "none"}, {"name": "镜台 · 安卓手机批量自动化", "stage": "刚启动 · 需求设计", "progress": 5, "summary": "批量操作十几台安卓手机的控制软件：多台手机同屏查看、统一下发任务，自动化执行日常操作。", "done": ["确定功能方向：一台电脑同时控制十几台安卓手机，批量自动执行任务"], "next": ["多台手机连接与同屏显示", "任务脚本录制与编排", "批量下发执行与结果回传", "异常重试与运行日志"], "kind": "none"}]};
+const DATA = {"owner": "徐晓辉", "title": "徐晓辉 · 工作任务进度", "generated_at": "2026-12-17 15:47", "since": "2026-12-07", "until": "2026-12-17", "this_monday": "2026-12-14", "last_week_end": "2026-12-13", "projects": [{"key": "image2", "name": "美工生图系统", "commits": 36, "versions": [{"version": "3.0.85", "date": "2026-12-07", "desc": "网关监控新增各线路成功率排行榜", "items": [], "week": "last"}, {"version": "3.0.86", "date": "2026-12-07", "desc": "网关新增线路 11（tk1688 第三个密钥，gpt-image-2.5 模型）", "items": [], "week": "last"}, {"version": "3.0.87", "date": "2026-12-07", "desc": "新增店铺标签页 1-10，一次处理一个的排队机制", "items": [], "week": "last"}, {"version": "3.0.88", "date": "2026-12-09", "desc": "网关新增线路 12（tk1688 第四个密钥，gpt-image-2.6-flare 模型）", "items": [], "week": "last"}, {"version": "3.0.89", "date": "2026-12-09", "desc": "动画功能支持三件套风格参考图和店铺名", "items": [], "week": "last"}, {"version": "3.0.90", "date": "2026-12-09", "desc": "动画页必填店铺名，整理页面布局", "items": [], "week": "last"}, {"version": "3.0.91", "date": "2026-12-09", "desc": "视频店招导出文件夹常驻显示，可更换和打开", "items": [], "week": "last"}, {"version": "3.0.92", "date": "2026-12-12", "desc": "修改图片工作区升级为画布：圈选引导、独立草稿、批量重试", "items": ["将修改图片工作区升级为画布，支持圈选引导、独立草稿和批量重试"], "week": "last"}, {"version": "3.0.93", "date": "2026-12-12", "desc": "修复历史记录「下一页」按钮始终禁用", "items": ["修复历史记录下一页按钮始终禁用的问题"], "week": "last"}, {"version": "3.0.94", "date": "2026-12-14", "desc": "修复店招横幅出现白边，网关同步更新", "items": [], "week": "this"}], "first": "3.0.85", "latest": "3.0.94"}, {"key": "shop", "name": "呈尚店铺系统", "commits": 97, "versions": [{"version": "0.1.158", "date": "2026-12-07", "desc": "周报标记已发送同步标记今日巡店", "items": ["周报标记已发送后同步标记今日巡店"], "week": "last"}, {"version": "0.1.159", "date": "2026-12-07", "desc": "美团连锁账号批量切店后台运行", "items": ["连锁账号批量切店支持后台运行"], "week": "last"}, {"version": "0.1.160", "date": "2026-12-07", "desc": "美团后台切店失败时自动退回前台并放宽等待", "items": ["后台切店打不开门店列表时自动退回前台并放宽等待"], "week": "last"}, {"version": "0.1.161", "date": "2026-12-07", "desc": "周报同步巡店提示不再遮挡操作按钮", "items": ["同步巡店提示改为限宽并显示在文字下方"], "week": "last"}, {"version": "0.1.162", "date": "2026-12-07", "desc": "工作进度今日流程按流程项分类", "items": ["今日流程按流程项分类展示"], "week": "last"}, {"version": "0.1.163", "date": "2026-12-07", "desc": "今日流程分类一键批量执行", "items": ["今日流程分类支持一键批量执行，首个接入店铺分解析"], "week": "last"}, {"version": "0.1.164", "date": "2026-12-08", "desc": "一键批量执行接入数据分析、分类栏、评价解释、活动方案", "items": ["一键批量执行接入店铺数据分析、分类栏优化、评价解释和活动方案"], "week": "last"}, {"version": "0.1.165", "date": "2026-12-08", "desc": "一键批量执行店铺分解析改为后台运行", "items": ["一键批量执行店铺分解析改为后台运行，不再逐店弹出登录网关页"], "week": "last"}, {"version": "0.1.166", "date": "2026-12-08", "desc": "淘宝闪购批量执行改为后台运行", "items": ["淘宝闪购批量执行改为后台运行，平台窗口只在需要人工处理时弹出"], "week": "last"}, {"version": "0.1.167", "date": "2026-12-08", "desc": "今日流程分类新增「手动标记已发送」", "items": ["今日流程分类每个分类新增「手动标记已发送」，勾选流程项后店铺退出清单"], "week": "last"}, {"version": "0.1.168", "date": "2026-12-08", "desc": "今日流程分类的发券和周报改为弹窗内直接执行", "items": ["今日流程分类的精准营销发券和周报改为在弹窗里直接后台执行，不再跳转页面"], "week": "last"}, {"version": "0.1.169", "date": "2026-12-08", "desc": "评价解释批量执行补齐后台能力", "items": ["评价解释批量执行补齐后台能力：淘宝闪购不显示窗口、不动系统光标，美团连续读前三页"], "week": "last"}, {"version": "0.1.170", "date": "2026-12-08", "desc": "评价解释交付内容加入回复明细", "items": ["评价解释批量执行的交付内容加入逐条回复明细"], "week": "last"}, {"version": "0.1.171", "date": "2026-12-09", "desc": "外卖活动方案交付补上方案 PDF 和话术", "items": ["外卖活动方案批量交付补上方案 PDF 保存按钮和客户沟通话术"], "week": "last"}, {"version": "0.1.172", "date": "2026-12-09", "desc": "修复美团分类栏批量执行缺少 acctId", "items": ["分类详情读取和保存请求显式带上 acctId 和 token"], "week": "last"}, {"version": "0.1.173", "date": "2026-12-09", "desc": "分类栏优化被平台拒绝的分类自动改写后重新上线", "items": ["分类栏优化被平台拒绝的分类自动改写后重新上线"], "week": "last"}, {"version": "0.1.174", "date": "2026-12-09", "desc": "外卖活动方案的方案话术改为单独的复制按钮", "items": ["外卖活动方案的方案话术改为单独的复制按钮"], "week": "last"}, {"version": "0.1.175", "date": "2026-12-09", "desc": "今日流程分类接入标题关键词优化和菜品描述撰写的一键批量生成", "items": ["今日流程分类接入标题关键词优化和菜品描述撰写的一键批量生成"], "week": "last"}, {"version": "0.1.176", "date": "2026-12-09", "desc": "标题关键词优化和菜品描述撰写改为先上传商品表格再批量生成", "items": ["标题关键词优化和菜品描述撰写改为每家店先上传商品表格再批量生成"], "week": "last"}, {"version": "0.1.177", "date": "2026-12-09", "desc": "今日流程分类的精准营销发券支持自定义券面额", "items": ["今日流程分类的精准营销发券支持自定义券面额"], "week": "last"}, {"version": "0.1.178", "date": "2026-12-09", "desc": "今日流程分类接入市场调查四套方案的一键批量生成", "items": ["今日流程分类接入市场调查四套方案的一键批量生成"], "week": "last"}, {"version": "0.1.179", "date": "2026-12-09", "desc": "修复市场调查四套方案批量执行美团连锁切店店铺失败", "items": ["连锁账号来源店铺的四件套改从商家主站读取，同店重搜不再误拦"], "week": "last"}, {"version": "0.1.180", "date": "2026-12-09", "desc": "市场调查四套方案复制内容改为四件套话术，新增一键获取城市和品类", "items": ["市场调查四套方案复制内容改为四件套话术，新增一键获取店铺城市和经营品类"], "week": "last"}, {"version": "0.1.181", "date": "2026-12-09", "desc": "市场调查四套方案生成失败自动重试，可手动重新生成缺的方案", "items": ["市场调查四套方案生成失败自动重试，并可手动重新生成缺的方案"], "week": "last"}, {"version": "0.1.182", "date": "2026-12-09", "desc": "今日流程分类执行中可关闭弹窗，批量在后台继续", "items": ["今日流程分类执行中可关闭弹窗，批量在后台继续，重新打开回到执行进度"], "week": "last"}, {"version": "0.1.183", "date": "2026-12-10", "desc": "批量发券名单只取每位运营的今日巡店店铺", "items": ["批量发券名单只取每位运营的今日巡店店铺，移除流程店铺"], "week": "last"}, {"version": "0.1.184", "date": "2026-12-10", "desc": "分类栏优化先生成草稿、审核修改后再一键上线", "items": ["分类栏优化改为先生成草稿、审核修改后再一键上线，数量对不上时逐个分类生成"], "week": "last"}, {"version": "0.1.185", "date": "2026-12-10", "desc": "工作进度第 1 天新增下载全店图，可按平台复制全部店铺 ID", "items": ["第 1 天新增下载全店图流程，可按平台复制全部店铺 ID，老店铺默认已完成", "工作台卡片的运营动作数改为 26 项（新增下载全店图）"], "week": "last"}, {"version": "0.1.186", "date": "2026-12-11", "desc": "数据日报提取新增批量生成发送，流程与周报发送一致", "items": ["数据日报提取新增批量生成发送，流程与周报发送一致"], "week": "last"}, {"version": "0.1.187", "date": "2026-12-11", "desc": "日报批量名单改为先选运营、只取今日巡店店铺", "items": ["日报批量名单改为先选运营、只取该运营的今日巡店店铺"], "week": "last"}, {"version": "0.1.188", "date": "2026-12-12", "desc": "日报批量标记已发送后同步工作进度今日巡店", "items": ["日报批量标记已发送后与周报一样同步工作进度今日巡店"], "week": "last"}, {"version": "0.1.189", "date": "2026-12-14", "desc": "分类栏极限词预检与修改未上线分类后重新上线", "items": ["分类栏极限词预检，部分上线后可修改未上线分类并重新上线"], "week": "this"}, {"version": "0.1.190", "date": "2026-12-14", "desc": "美团评价读取设总时限并返回诊断，评价 AI 等待放宽", "items": ["评价解释与菜单识别改用 tk1688 主模型，失败回退 openlux", "评价读取脚本设总时限并返回诊断，评价 AI 请求放宽到 120 秒"], "week": "this"}, {"version": "0.1.191", "date": "2026-12-14", "desc": "工作进度店铺卡片新增「排除批量发券」", "items": ["一键执行时直接接管执行中的店铺重新执行，不再等 45 分钟超时", "淘宝闪购周报生成前移除推广花费，不展示不分析", "店铺卡片新增「排除批量发券」，标记后不进入批量发券名单"], "week": "this"}, {"version": "0.1.192", "date": "2026-12-14", "desc": "外卖平台「饿了么餐饮」改名「淘宝闪购」", "items": ["外卖平台「饿了么餐饮」改名「淘宝闪购」"], "week": "this"}, {"version": "0.1.193", "date": "2026-12-15", "desc": "标题关键词优化顺带生成菜品描述", "items": ["标题关键词优化顺带生成菜品描述，可下载描述表格和截图"], "week": "this"}, {"version": "0.1.194", "date": "2026-12-15", "desc": "可视化数据月报分析", "items": ["可视化数据周报分析改为自动取 30 天数据的月报，生成图表长图可复制发群"], "week": "this"}, {"version": "0.1.195", "date": "2026-12-15", "desc": "可视化数据月报分析取数放宽", "items": ["可视化数据月报分析取数放宽，缺天或缺指标也生成月报"], "week": "this"}, {"version": "0.1.196", "date": "2026-12-17", "desc": "日报批量自动清空上一轮并剔除无订单店铺", "items": ["日报批量自动清空上一轮结果，有效订单为 0 的店铺直接剔除"], "week": "this"}], "first": "0.1.158", "latest": "0.1.196"}, {"key": "bind", "name": "店铺绑定助手", "commits": 8, "versions": [{"version": "1.1.10", "date": "2026-12-10", "desc": "客户端直连云端专属入口，不再经旧服务器中转", "items": ["客户端直连云端专属入口，不再经旧服务器中转"], "week": "last"}, {"version": "1.1.11", "date": "2026-12-10", "desc": "淘宝闪购登录有效期从 6 天延长到 30 天", "items": ["淘宝闪购登录有效期从 6 天延长到 30 天"], "week": "last"}, {"version": "1.1.12", "date": "2026-12-11", "desc": "界面改版并修复深色主题配色混乱", "items": ["界面改版并修复深色主题配色混乱"], "week": "last"}, {"version": "1.1.13", "date": "2026-12-11", "desc": "界面布局重做（深色导航、标题区、占比统计卡、头像店铺列、悬浮登录卡）", "items": ["界面布局重做（深色导航、标题区、占比统计卡、头像店铺列、悬浮登录卡）"], "week": "last"}, {"version": "1.1.14", "date": "2026-12-11", "desc": "店铺后台改为软件内标签页打开，界面恢复为 v1.1.12", "items": ["店铺后台改为软件内标签页打开，界面恢复为 v1.1.12"], "week": "last"}, {"version": "1.1.15", "date": "2026-12-11", "desc": "启动清理店铺分区缓存修复 C 盘累积数 GB，关闭软件前弹窗确认", "items": ["启动清理店铺分区缓存修复 C 盘累积数 GB，关闭软件前弹窗确认"], "week": "last"}], "first": "1.1.10", "latest": "1.1.15"}, {"key": "collect", "name": "采集图片助手", "commits": 14, "versions": [{"version": "1.0.1", "date": "2026-12-09", "desc": "新版界面重构并发布 1.0.1；Mac 打包与自动更新；引擎提速", "items": ["新版界面重构并发布 1.0.1；Mac 打包与自动更新；引擎提速"], "week": "last"}, {"version": "1.0.2", "date": "2026-12-09", "desc": "启动提速、图片预览、保存本店结果；补齐被 .gitignore 漏掉的源码", "items": ["启动提速、图片预览、保存本店结果；补齐被 .gitignore 漏掉的源码"], "week": "last"}, {"version": "1.0.3", "date": "2026-12-09", "desc": "自动采集美团外卖（从绑定系统云端查店铺，一键采集全部分类）", "items": ["自动采集美团外卖（从绑定系统云端查店铺，一键采集全部分类）"], "week": "last"}, {"version": "1.0.4", "date": "2026-12-09", "desc": "自动采集改为模拟点击分类，降低美团风控", "items": ["自动采集改为模拟点击分类，降低美团风控"], "week": "last"}, {"version": "1.0.5", "date": "2026-12-09", "desc": "多店排队采集、每家店独立文件夹；滑块验证等待、复用本机登录；自动处理保持开启", "items": ["多店排队采集、每家店独立文件夹；滑块验证等待、复用本机登录；自动处理保持开启"], "week": "last"}, {"version": "1.0.6", "date": "2026-12-09", "desc": "自动采集期间「自动处理」显示“采集中，已暂停”", "items": ["自动采集期间「自动处理」显示“采集中，已暂停”"], "week": "last"}, {"version": "1.0.7", "date": "2026-12-09", "desc": "图片预览可切换到采集的店铺，采集日志记录每家店的处理结果", "items": ["图片预览可切换到采集的店铺，采集日志记录每家店的处理结果"], "week": "last"}, {"version": "1.0.8", "date": "2026-12-09", "desc": "图片边下边看、界面去掉技术词、保存时图片每 20 张分一个文件夹", "items": ["图片边下边看、界面去掉技术词、保存时图片每 20 张分一个文件夹"], "week": "last"}, {"version": "1.0.9", "date": "2026-12-10", "desc": "手动采集并入「队列与结果」，首页去掉「当前店铺」板块", "items": ["手动采集并入「队列与结果」，首页去掉「当前店铺」板块"], "week": "last"}, {"version": "1.0.10", "date": "2026-12-10", "desc": "自动采集只给「呈尚助手美团」，侧边栏加「自动化」标签；Windows 打包发布流程固定下来", "items": ["自动采集只给「呈尚助手美团」，侧边栏加「自动化」标签；Windows 打包发布流程固定下来"], "week": "last"}, {"version": "1.0.11", "date": "2026-12-10", "desc": "呈尚助手淘宝闪购支持选店铺自动采集", "items": ["呈尚助手淘宝闪购支持选店铺自动采集"], "week": "last"}, {"version": "1.0.12", "date": "2026-12-10", "desc": "自动采集边读边下图片；已采集店铺按平台分开", "items": ["自动采集边读边下图片；已采集店铺按平台分开"], "week": "last"}, {"version": "1.0.13", "date": "2026-12-10", "desc": "修复淘宝闪购采集窗口打开就是登录页", "items": ["修复淘宝闪购采集窗口打开就是登录页"], "week": "last"}, {"version": "1.0.14", "date": "2026-12-10", "desc": "修复淘宝闪购点第一个分类就误判“被拦截”而停止", "items": ["修复淘宝闪购点第一个分类就误判“被拦截”而停止"], "week": "last"}], "first": "1.0.1", "latest": "1.0.14"}], "dev_projects": [{"name": "企业微信自动化", "stage": "方案设计", "progress": 15, "summary": "开单后自动建企微外部群、拉入运营和销售、生成长期进群二维码并上网页；另含夜间 AI 自动回复群消息。", "done": ["需求梳理与可行性分析（建群环节官方接口受限）", "三条路线对比，选定「网页预填 + RPA 点确定」组合方案", "输出方案文档（Markdown + Word）"], "next": ["开发「建群助手」网页与待建群任务队列", "RPA 自动点确定并回传群 ID", "生成进群二维码并上线查询网页", "夜间 AI 自动回复"], "kind": "dir", "files": 1, "recent_files": 0, "last_update": "2026-11-29"}, {"name": "外卖视频店招生成软件", "parent": "视频制作（shipingzhizuo）", "stage": "阶段 0 命令行 + 阶段 1 内部网页版", "progress": 50, "summary": "输入店铺资料和菜品照，自动生成约 38.5 秒的招牌菜视频店招：实拍成菜、原料产地、食材特写、品牌定版、门头地址卡，带卖点大字、旁白和配乐。", "done": ["命令行全流程：建任务、AI 规划分镜和字幕、报价、一键生成、断点续跑", "内部网页版：填资料传图 → 分镜图确认 → 样片确认 → 成片确认，每步显示费用", "单独重做分镜图 / 视频段 / 配音，改字幕只重新配音合成", "用光华餐厅资料跑通测试任务"], "next": ["确认美团、淘宝闪购视频店招官方尺寸与时长，增加导出档位", "给同事开放网页版使用"], "kind": "dir", "files": 46, "recent_files": 46, "last_update": "2026-12-17"}, {"name": "抖音批量发布", "stage": "第 2 阶段 / 共 6 阶段", "progress": 35, "summary": "抖音多账号批量发布桌面软件：每个账号独立指纹浏览器，扫码登录、Cookie 巡检、批量发布视频和图文。", "done": ["第 1 阶段：项目骨架、账号管理、扫码登录、定时巡检、系统托盘与失效通知", "安装包内置 Node、边车与 Chromium，生成中文安装包", "扫码添加账号并自动读取昵称、抖音号、头像、粉丝数，防止重复绑定", "第 2 阶段：批次文件夹解析与发布前预检（作品识别、账号匹配、防重复、批次模板）"], "next": ["第 3 阶段：视频发布", "第 4 阶段：图文发布", "第 5 阶段：失败记录与重试"], "kind": "git", "commits": 3, "last_update": "2026-12-15", "recent": ["第 2 阶段批次文件夹解析与发布前预检（发布信息解析、作品识别、账号匹配、防重复、批次模板）", "扫码后不再新开验证页抢占前台，改为在扫码页内请求接口确认登录", "扫码添加账号并自动读取抖音昵称、抖音号、头像与粉丝数，防止同一抖音号重复绑定"]}, {"name": "销售专用店铺数据智能分析", "parent": "店铺绑定助手", "stage": "刚启动 · 需求设计", "progress": 5, "summary": "店铺绑定助手新增销售专用功能：自动提取已绑定店铺的经营数据，从多个维度做智能分析，帮助销售快速了解店铺情况、跟进客户。", "done": ["确定功能方向：销售专用、自动提取店铺数据、多维度智能分析"], "next": ["梳理需要提取的数据项和分析维度", "开发店铺数据自动提取", "接入 AI 生成多维度分析报告", "销售端界面与权限"], "kind": "none"}, {"name": "镜台 · 安卓手机批量自动化", "stage": "刚启动 · 需求设计", "progress": 5, "summary": "批量操作十几台安卓手机的控制软件：多台手机同屏查看、统一下发任务，自动化执行日常操作。", "done": ["确定功能方向：一台电脑同时控制十几台安卓手机，批量自动执行任务"], "next": ["多台手机连接与同屏显示", "任务脚本录制与编排", "批量下发执行与结果回传", "异常重试与运行日志"], "kind": "none"}]};
 const COLORS = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const WEEKDAY = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 const md = s => { const [, m, d] = s.split("-"); return `${+m}月${+d}日`; };
 const wd = s => WEEKDAY[new Date(s + "T00:00:00").getDay()];
 
-// 手绘图标（线宽与正文接近）
-const ICON = {
-  overview: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M10 20V5M15 20v-7M20 20V8"/></svg>',
-  versions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>',
-  dev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>',
-  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>',
-  todo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>',
-  chev: '<svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg>',
-};
-
 DATA.projects.forEach((p, i) => p.color = COLORS[i]);
-const all = DATA.projects.flatMap(p => p.versions.map(v => ({ ...v, proj: p })));
-const count = week => all.filter(v => !week || v.week === week).length;
-const commits = DATA.projects.reduce((s, p) => s + p.commits, 0);
-const dev = DATA.dev_projects;
+const allVersions = DATA.projects.flatMap(p => p.versions.map(v => ({ ...v, proj: p })));
+const count = week => allVersions.filter(v => !week || v.week === week).length;
 
-const VIEWS = [
-  { id: "overview", name: "概览", count: count() },
-  { id: "versions", name: "版本明细", count: count() },
-  { id: "dev", name: "在研项目", count: dev.length },
-];
-
-/* 导航 */
+/* 头部与指标 */
 document.title = DATA.title;
-$("owner").textContent = DATA.owner;
-$("sideFoot").innerHTML = `统计区间 ${md(DATA.since)} — ${md(DATA.until)}<br>数据更新于 ${esc(DATA.generated_at)}`;
-$("sideItems").innerHTML = VIEWS.map(v => `<a class="side-item" href="#${v.id}" data-v="${v.id}">${ICON[v.id]}<span>${v.name}</span><span class="count">${v.count}</span></a>`).join("");
-$("tabbar").innerHTML = VIEWS.map(v => `<a class="tab" href="#${v.id}" data-v="${v.id}">${ICON[v.id]}<span>${v.name}</span></a>`).join("");
+$("title").textContent = DATA.title;
+$("range").textContent = `统计区间：上周 ${md(DATA.since)} — 本周 ${md(DATA.until)}（上周 ${md(DATA.since)}~${md(DATA.last_week_end)}，本周 ${md(DATA.this_monday)} 起）`;
+$("gen").textContent = `数据更新于 ${DATA.generated_at}`;
+const commits = DATA.projects.reduce((s, p) => s + p.commits, 0);
+const kpis = [
+  { label: "两周共发布版本", num: count(), note: `${DATA.projects.length} 个系统合计`, hero: true },
+  { label: "上周发布", num: count("last"), note: `${md(DATA.since)} ~ ${md(DATA.last_week_end)}` },
+  { label: "本周发布", num: count("this"), note: `${md(DATA.this_monday)} ~ ${md(DATA.until)}` },
+  { label: "代码提交", num: commits, note: "4 个系统的提交次数" },
+  { label: "正在开发", num: DATA.dev_projects.length, note: "个新项目" },
+];
+$("kpis").innerHTML = kpis.map(k => `<div class="card kpi${k.hero ? " hero" : ""}">
+  <div class="label">${k.label}</div><div class="num">${k.num}</div><div class="note">${k.note}</div></div>`).join("");
 
-function route() {
-  const id = VIEWS.some(v => "#" + v.id === location.hash) ? location.hash.slice(1) : "overview";
-  VIEWS.forEach(v => { $("v-" + v.id).hidden = v.id !== id; });
-  document.querySelectorAll("[data-v]").forEach(a => a.dataset.v === id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-  if (id === "overview") drawChart();
-  scrollTo(0, 0);
-}
-
-/* 概览 */
-const peak = (() => {
-  const byDay = {};
-  all.forEach(v => byDay[v.date] = (byDay[v.date] || 0) + 1);
-  return Object.entries(byDay).sort((a, b) => b[1] - a[1])[0] || ["", 0];
-})();
-$("t-overview").textContent = `两周发布 ${count()} 个版本`;
-$("overviewSub").textContent = `${DATA.owner} · ${md(DATA.since)} — ${md(DATA.until)} · 数据更新于 ${DATA.generated_at}`;
-$("stats").innerHTML = [
-  [count("last"), "上周发布"],
-  [count("this"), "本周发布"],
-  [commits, "代码提交"],
-  [dev.length, "在研项目"],
-].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
-if (peak[0]) $("peakNote").textContent = `最多一天：${md(peak[0])} ${wd(peak[0])}，${peak[1]} 个版本`;
-$("legend").innerHTML = DATA.projects.map(p => `<span><i class="swatch" style="--c:${p.color}"></i>${esc(p.name)}</span>`).join("");
-
-const maxV = Math.max(...DATA.projects.map(p => p.versions.length), 1);
-$("sysList").innerHTML = DATA.projects.map(p => {
+/* 项目汇总卡 */
+$("projNote").textContent = DATA.projects.map(p => `${p.name} ${p.versions.length}`).join(" · ");
+$("projGrid").innerHTML = DATA.projects.map(p => {
   const last = p.versions.filter(v => v.week === "last").length;
-  return `<div class="row sys-row" style="--c:${p.color}">
-    <i class="swatch"></i><span class="sys-name">${esc(p.name)}</span>
-    <span class="share" aria-hidden="true"><i style="width:${p.versions.length / maxV * 100}%"></i></span>
-    <span class="sys-range mono secondary">${p.first ? `v${esc(p.first)} → v${esc(p.latest)}` : "本期无发布"}</span>
-    <span class="sys-count num" aria-label="${p.versions.length} 个版本，上周 ${last}，本周 ${p.versions.length - last}">${p.versions.length} 个</span></div>`;
+  return `<div class="card proj" style="--c:${p.color}">
+    <div class="name"><i class="dot"></i>${esc(p.name)}</div>
+    <div class="big">${p.versions.length}<span>个版本</span></div>
+    <div class="split"><span>上周 ${last}</span><span>本周 ${p.versions.length - last}</span><span>提交 ${p.commits}</span></div>
+    <div class="range">${p.first ? `v${p.first} → v${p.latest}` : "本期无发布"}</div></div>`;
 }).join("");
-$("devList").innerHTML = dev.map(p => `<a class="row dev-row" href="#dev">
-    <span class="grow">${esc(p.name)}<br><span class="secondary" style="font-size:.8125rem">${esc(p.stage)}</span></span>
-    <span class="progress" role="progressbar" aria-valuenow="${p.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(p.name)} 进度"><i style="width:${p.progress}%"></i></span>
-    <span class="pct num secondary">${p.progress}%</span>${ICON.chev}</a>`).join("");
+$("legend").innerHTML = DATA.projects.map(p => `<span><i class="dot" style="--c:${p.color}"></i>${esc(p.name)}</span>`).join("");
 
-/* 每日发布堆叠柱状图 */
-const days = (() => {
+/* 每日堆叠柱状图 */
+function days() {
   const out = [], d = new Date(DATA.since + "T00:00:00"), end = new Date(DATA.until + "T00:00:00");
-  for (; d <= end; d.setDate(d.getDate() + 1)) out.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
+  for (; d <= end; d.setDate(d.getDate() + 1)) {
+    out.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
+  }
   return out;
-})();
-const rows = days.map(day => ({ day, vals: DATA.projects.map(p => p.versions.filter(v => v.date === day).length) }));
-const sum = a => a.reduce((x, y) => x + y, 0);
-const dayText = r => `${md(r.day)} ${wd(r.day)}，共 ${sum(r.vals)} 个版本` + DATA.projects.map((p, k) => r.vals[k] ? `，${p.name} ${r.vals[k]}` : "").join("");
-
+}
 function drawChart() {
-  const svg = $("chart"), W = svg.clientWidth, H = 250;
-  if (!W) return;
-  const m = { l: 28, r: 4, t: 22, b: 40 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
-  const max = Math.max(4, ...rows.map(r => sum(r.vals)));
+  const svg = $("chart"), W = svg.clientWidth, H = 260;
+  const m = { l: 32, r: 8, t: 12, b: 40 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const ds = days();
+  const rows = ds.map(day => ({ day, vals: DATA.projects.map(p => p.versions.filter(v => v.date === day).length) }));
+  const max = Math.max(4, ...rows.map(r => r.vals.reduce((a, b) => a + b, 0)));
   const step = max > 12 ? 5 : 2, top = Math.ceil(max / step) * step;
-  const y = v => m.t + ih - v / top * ih, bw = iw / days.length, barW = Math.min(28, bw * 0.56);
+  const y = v => m.t + ih - v / top * ih, bw = iw / ds.length, barW = Math.min(36, bw * 0.6);
   let s = "";
-  const ti = days.indexOf(DATA.this_monday);
-  if (ti >= 0) s += `<rect class="band" x="${m.l + ti * bw}" y="${m.t - 18}" width="${(days.length - ti) * bw}" height="${ih + 18}" rx="10"/><text x="${m.l + ti * bw + 8}" y="${m.t - 5}">本周</text>`;
-  for (let v = 0; v <= top; v += step) s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  const thisIdx = ds.indexOf(DATA.this_monday);
+  if (thisIdx >= 0) {
+    s += `<rect class="week-band" x="${m.l + thisIdx * bw}" y="${m.t}" width="${(ds.length - thisIdx) * bw}" height="${ih}" rx="6"/>`;
+    s += `<text x="${m.l + thisIdx * bw + 8}" y="${m.t + 14}">本周</text><text x="${m.l + 8}" y="${m.t + 14}">上周</text>`;
+  }
+  for (let v = 0; v <= top; v += step) {
+    s += `<line class="grid-line" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+  }
   rows.forEach((r, i) => {
     const cx = m.l + i * bw + bw / 2, x = cx - barW / 2;
-    let g = `<rect class="hit" x="${m.l + i * bw + 1}" y="${m.t - 18}" width="${bw - 2}" height="${ih + 18}" rx="8" fill="transparent"/>`, acc = 0;
-    const segs = r.vals.map((v, k) => ({ v, k })).filter(o => o.v);
+    let acc = 0;
+    const segs = r.vals.map((v, k) => ({ v, k })).filter(o => o.v > 0);
     segs.forEach((o, j) => {
-      const isTop = j === segs.length - 1, y1 = y(acc + o.v) + (isTop ? 0 : 2), h = Math.max(0, y(acc) - y1);
-      const rr = Math.min(4, h);
-      g += isTop
-        ? `<path d="M${x},${y1 + h}V${y1 + rr}Q${x},${y1} ${x + rr},${y1}H${x + barW - rr}Q${x + barW},${y1} ${x + barW},${y1 + rr}V${y1 + h}Z" fill="${DATA.projects[o.k].color}"/>`
-        : `<rect x="${x}" y="${y1}" width="${barW}" height="${h}" fill="${DATA.projects[o.k].color}"/>`;
+      const y0 = y(acc), y1 = y(acc + o.v), gap = j < segs.length - 1 ? 2 : 0, last = j === segs.length - 1;
+      const h = Math.max(0, y0 - y1 - gap), yy = y1 + gap;
+      // 顶部段落圆角 4px，底部贴着基线保持直角
+      s += last
+        ? `<path d="M${x},${yy + h} V${yy + 4} Q${x},${yy} ${x + 4},${yy} H${x + barW - 4} Q${x + barW},${yy} ${x + barW},${yy + 4} V${yy + h} Z" fill="${DATA.projects[o.k].color}"/>`
+        : `<rect x="${x}" y="${yy}" width="${barW}" height="${h}" fill="${DATA.projects[o.k].color}"/>`;
       acc += o.v;
     });
-    if (acc) g += `<text class="total" x="${cx}" y="${y(acc) - 6}" text-anchor="middle">${acc}</text>`;
-    const dl = bw < 40 ? +r.day.slice(8) : `${+r.day.slice(5, 7)}/${+r.day.slice(8)}`;  // 窄屏只显示日
-    g += `<text x="${cx}" y="${H - m.b + 18}" text-anchor="middle">${dl}</text><text x="${cx}" y="${H - m.b + 33}" text-anchor="middle">${wd(r.day).slice(1)}</text>`;
-    s += `<g class="day" tabindex="0" role="img" data-i="${i}" aria-label="${esc(dayText(r))}">${g}</g>`;
+    const total = acc;
+    if (total) s += `<text x="${cx}" y="${y(total) - 6}" text-anchor="middle" style="fill:var(--text-2);font-weight:600">${total}</text>`;
+    s += `<text x="${cx}" y="${H - m.b + 18}" text-anchor="middle">${md(r.day).replace("月", "/").replace("日", "")}</text>`;
+    s += `<text x="${cx}" y="${H - m.b + 33}" text-anchor="middle" style="font-size:11px">${wd(r.day)}</text>`;
+    s += `<rect x="${m.l + i * bw}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent" data-i="${i}"/>`;
   });
-  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--label-2)" stroke-width="1"/>`;
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--text-3)"/>`;
   svg.innerHTML = s;
+  const tip = $("tip"), card = svg.parentElement;
+  svg.querySelectorAll("rect[data-i]").forEach(el => {
+    el.addEventListener("mousemove", e => {
+      const r = rows[+el.dataset.i], total = r.vals.reduce((a, b) => a + b, 0);
+      tip.innerHTML = `<b>${md(r.day)} ${wd(r.day)} · 共 ${total} 个版本</b>` + DATA.projects.map((p, k) =>
+        `<div class="row"><span><i class="dot" style="--c:${p.color}"></i>${esc(p.name)}</span><strong>${r.vals[k]}</strong></div>`).join("");
+      tip.style.display = "block";
+      const box = card.getBoundingClientRect();
+      let left = e.clientX - box.left + 14;
+      if (left + tip.offsetWidth > box.width) left = e.clientX - box.left - tip.offsetWidth - 14;
+      tip.style.left = left + "px";
+      tip.style.top = (e.clientY - box.top - 20) + "px";
+    });
+    el.addEventListener("mouseleave", () => tip.style.display = "none");
+  });
 }
-function showTip(g, px, py) {
-  const r = rows[+g.dataset.i], tip = $("tip"), box = $("chart").parentElement.getBoundingClientRect();
-  tip.innerHTML = `<b>${md(r.day)} ${wd(r.day)} · ${sum(r.vals)} 个版本</b>` + DATA.projects.map((p, k) =>
-    `<div><span><i class="swatch" style="--c:${p.color};width:10px;height:10px;border-radius:3px"></i>${esc(p.name)}</span><strong class="num">${r.vals[k]}</strong></div>`).join("");
-  tip.hidden = false;
-  let left = px - box.left + 14;
-  if (left + tip.offsetWidth > box.width - 8) left = px - box.left - tip.offsetWidth - 14;
-  tip.style.left = Math.max(8, left) + "px";
-  tip.style.top = Math.max(8, py - box.top - 30) + "px";
-}
-const svgEl = $("chart");
-svgEl.addEventListener("mousemove", e => { const g = e.target.closest("g.day"); g ? showTip(g, e.clientX, e.clientY) : ($("tip").hidden = true); });
-svgEl.addEventListener("mouseleave", () => $("tip").hidden = true);
-svgEl.addEventListener("focusin", e => { const g = e.target.closest("g.day"); if (g) { const b = g.getBoundingClientRect(); showTip(g, b.right, b.top + 40); } });
-svgEl.addEventListener("focusout", () => $("tip").hidden = true);
-const ro = new ResizeObserver(() => drawChart());
-ro.observe(svgEl);
 
 /* 版本明细 */
 const state = { proj: "all", week: "all" };
 function renderFilters() {
-  const pf = [{ k: "all", name: "全部", n: count() }, ...DATA.projects.map(p => ({ k: p.key, name: p.name, n: p.versions.length, c: p.color }))];
-  $("projFilter").innerHTML = pf.map(o => `<button type="button" data-k="${o.k}" aria-pressed="${state.proj === o.k}">${o.c ? `<i class="swatch" style="--c:${o.c};width:10px;height:10px;border-radius:3px"></i>` : ""}${esc(o.name)}<span class="n">${o.n}</span></button>`).join("");
-  $("weekFilter").innerHTML = [["all", "两周"], ["last", "上周"], ["this", "本周"]].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${state.week === k}">${n}<span class="n">${count(k === "all" ? "" : k)}</span></button>`).join("");
+  const pf = [{ key: "all", name: "全部系统", n: count() }, ...DATA.projects.map(p => ({ key: p.key, name: p.name, n: p.versions.length, color: p.color }))];
+  $("projFilter").innerHTML = pf.map(o => `<button data-k="${o.key}" class="${state.proj === o.key ? "on" : ""}">${o.color ? `<i class="dot" style="--c:${o.color}"></i>` : ""}${esc(o.name)}<span class="n">${o.n}</span></button>`).join("");
+  const wf = [{ key: "all", name: "两周" }, { key: "last", name: "上周" }, { key: "this", name: "本周" }];
+  $("weekFilter").innerHTML = wf.map(o => `<button data-k="${o.key}" class="${state.week === o.key ? "on" : ""}">${o.name}</button>`).join("");
 }
 function renderTimeline() {
-  const list = all.filter(v => (state.proj === "all" || v.proj.key === state.proj) && (state.week === "all" || v.week === state.week));
-  if (!list.length) { $("timeline").innerHTML = `<div class="group empty">这个范围内没有发布版本，换个系统或时间段看看</div>`; return; }
+  const list = allVersions.filter(v => (state.proj === "all" || v.proj.key === state.proj) && (state.week === "all" || v.week === state.week));
+  if (!list.length) { $("timeline").innerHTML = `<div class="empty">该范围内没有发布版本</div>`; return; }
   const byDay = {};
   list.forEach(v => (byDay[v.date] ||= []).push(v));
   $("timeline").innerHTML = Object.keys(byDay).sort().reverse().map(day => {
     const vs = byDay[day].sort((a, b) => b.version.localeCompare(a.version, undefined, { numeric: true }));
-    return `<div class="section-header"><span>${md(day)} ${wd(day)}</span><span>${vs.length} 个版本</span></div><div class="group">` + vs.map(v => {
-      const extra = v.items.length > 1 ? v.items.filter(t => t && t !== v.desc) : [];
-      return `<div class="ver"><span class="who"><i class="swatch" style="--c:${v.proj.color}"></i>${esc(v.proj.name)}</span>
-        <span class="tag mono">v${esc(v.version)}</span>
-        <div class="body"><div class="desc">${esc(v.desc)}</div>${extra.length ? `<ul>${extra.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div></div>`;
-    }).join("") + `</div>`;
+    return `<div class="day"><div class="day-label"><b>${md(day)}</b>${wd(day)} · ${vs.length} 个版本</div><div class="day-list">` +
+      vs.map(v => {
+        const extra = v.items.length > 1 ? v.items.filter(t => t && t !== v.desc) : [];  // 只有一条改动时标题已概括，不重复列出
+        return `<div class="ver"><span class="pname"><i class="dot" style="--c:${v.proj.color}"></i>${esc(v.proj.name)}</span>
+          <span class="tag">v${esc(v.version)}</span>
+          <div class="body"><div class="desc">${esc(v.desc)}</div>${extra.length ? `<ul>${extra.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div></div>`;
+      }).join("") + `</div></div>`;
   }).join("");
 }
 $("projFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state.proj = b.dataset.k; renderFilters(); renderTimeline(); } });
 $("weekFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { state.week = b.dataset.k; renderFilters(); renderTimeline(); } });
 
 /* 在研项目 */
-$("devSub").textContent = `${dev.length} 个项目 · 进度为人工估计`;
-$("devGrid").innerHTML = dev.map(p => {
-  const upd = p.last_update ? `最近更新 ${md(p.last_update)}` : "";
-  const foot = p.kind === "git" ? [`本期提交 ${p.commits} 次`, upd] : p.kind === "dir" ? [`源码文件 ${p.files} 个`, upd] : ["新立项，尚未开始编码"];
-  return `<article class="group dev">
-    <div class="dev-top"><div><h3>${esc(p.name)}</h3>${p.parent ? `<div class="parent">所属：${esc(p.parent)}</div>` : ""}</div><span class="status">开发中</span></div>
-    <p class="summary">${esc(p.summary)}</p>
-    <div><div class="prog-label"><span>${esc(p.stage)}</span><span class="num">${p.progress}%</span></div>
-      <div class="progress" role="progressbar" aria-valuenow="${p.progress}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(p.name)} 进度"><i style="width:${p.progress}%"></i></div></div>
-    <div><h4>已完成</h4><ul>${p.done.map(t => `<li class="ok">${ICON.ok}<span>${esc(t)}</span></li>`).join("")}</ul></div>
-    <div><h4>下一步</h4><ul>${p.next.map(t => `<li class="todo">${ICON.todo}<span>${esc(t)}</span></li>`).join("")}</ul></div>
-    <div class="dev-foot">${foot.filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</div></article>`;
+$("devGrid").innerHTML = DATA.dev_projects.map(p => {
+  const upd = `最近更新 ${p.last_update ? md(p.last_update) : "—"}`;
+  const stats = p.kind === "git" ? [`本期提交 ${p.commits} 次`, upd]
+    : p.kind === "dir" ? [`源码文件 ${p.files} 个`, upd]
+    : ["新立项，尚未开始编码"];
+  return `<div class="card dev">
+    <div class="top"><div><div class="name">${esc(p.name)}</div>${p.parent ? `<div class="parent">所属：${esc(p.parent)}</div>` : ""}</div><span class="badge">开发中</span></div>
+    <div class="summary">${esc(p.summary)}</div>
+    <div><div class="prog"><span>${esc(p.stage)}</span><span>约 ${p.progress}%</span></div><div class="bar"><i style="width:${p.progress}%"></i></div></div>
+    <div><h4>已完成</h4><ul>${p.done.map(t => `<li class="ok">${esc(t)}</li>`).join("")}</ul></div>
+    <div><h4>下一步</h4><ul>${p.next.map(t => `<li class="todo">${esc(t)}</li>`).join("")}</ul></div>
+    <div class="stats">${stats.map(t => `<span>${t}</span>`).join("")}</div></div>`;
 }).join("");
+
+/* 主题切换 */
+$("themeBtn").addEventListener("click", () => {
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const cur = document.documentElement.dataset.theme || (dark ? "dark" : "light");
+  document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+});
 
 renderFilters();
 renderTimeline();
-addEventListener("hashchange", route);
-route();
-}
+drawChart();
+addEventListener("resize", drawChart);
 </script>
 </body>
 </html>
